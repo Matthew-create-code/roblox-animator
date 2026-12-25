@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roblox Animator</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(160deg,#171a35,#2b1457);color:#fff;font-family:system-ui,sans-serif;display:flex;flex-direction:column}
+header{display:flex;justify-content:flex-end;padding:16px}
+header img{width:min(55vw,280px)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px}
+button{width:min(100%,280px);padding:16px;border:0;border-radius:14px;font-size:1.3rem;font-weight:800;color:#10122b;background:#22dcf5;box-shadow:0 6px 0 #6a27b5;cursor:pointer}
+button:first-child{background:#6dfa22}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #6a27b5}
+dialog{width:min(90vw,340px);border:4px solid #6a27b5;border-radius:18px;background:#1d1f42;color:#fff;text-align:center}
+dialog::backdrop{background:#000a}
+dialog button{font-size:1rem;padding:10px}
+</style>
+</head>
+<body>
+<header><img src="logo.webp" alt="Roblox Animator"></header>
+<main>
+<button data-title="Start" data-text="The animation maker is coming next.">Start</button>
+<button data-title="Settings" data-text="Settings are coming soon.">Settings</button>
+<button data-title="Learn" data-text="Animation lessons are coming soon.">Learn</button>
+</main>
+<dialog><h2></h2><p></p><form method="dialog"><button>Back</button></form></dialog>
+<script>
+const d=document.querySelector('dialog');
+document.querySelectorAll('main button').forEach(b=>b.onclick=()=>{
+d.querySelector('h2').textContent=b.dataset.title;
+d.querySelector('p').textContent=b.dataset.text;
+d.showModal();});
+</script>
+</body>
+</html>
